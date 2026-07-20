@@ -1,0 +1,2 @@
+import { NextResponse } from "next/server";import { createServerClient } from "@/lib/supabase/server";
+export async function GET(req:Request){const db=createServerClient();if(!db)return NextResponse.json({slots:[]});const date=new URL(req.url).searchParams.get("date");if(!date)return NextResponse.json({error:"חסר תאריך"},{status:400});const {data}=await db.from("appointments").select("start_time,end_time").eq("appointment_date",date).not("status","eq","cancelled");return NextResponse.json({booked:data||[]})}
